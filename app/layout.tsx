@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Fira_Code } from "next/font/google";
 import "./globals.css";
+import dynamic from "next/dynamic";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,11 +28,13 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const MatrixBackground = dynamic(() => import("@/components/MatrixBackground"), { ssr: false });
   return (
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${firaCode.variable} bg-black antialiased`}
       >
+        <MatrixBackground />
         {children}
       </body>
     </html>
