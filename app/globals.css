@@ -1,34 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  --background: #030705; /* deep dark */
-  --foreground: #e5ffee; /* minty */
+  --background: #030705;
+  --foreground: #e5ffee;
   --hacker: #00FF00;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-hacker: var(--hacker);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-fira-code);
+.dark {
+  --background: #030705;
+  --foreground: #e5ffee;
+  --hacker: #00FF00;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #030705;
-    --foreground: #d5ffe7;
-  }
+.white {
+  --background: #ffffff;
+  --foreground: #171717;
+  --hacker: #00FF00;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Blinking caret utility for typing headings */
-@keyframes caret-blink { 50% { opacity: 0; } }
+@keyframes caret-blink { 
+  50% { 
+    opacity: 0; 
+  } 
+}
+
 .caret::after {
   content: "";
   display: inline-block;
@@ -37,4 +40,95 @@ body {
   background: var(--hacker);
   margin-left: .25rem;
   animation: caret-blink 1s steps(1, end) infinite;
+}
+
+/* Dark mode overrides */
+.dark .bg-black {
+  background-color: #0b0f0d;
+}
+
+.dark .text-emerald-200 {
+  color: #ffffff;
+}
+
+.dark .text-emerald-100 {
+  color: #ffffff;
+}
+
+.dark .text-emerald-50\/90 {
+  color: #a0a0a0;
+}
+
+/* White mode overrides */
+.white .bg-black {
+  background-color: #f8f9fa;
+}
+
+.white .text-emerald-200 {
+  color: #212529;
+}
+
+.white .text-emerald-100 {
+  color: #212529;
+}
+
+.white .text-emerald-50\/90 {
+  color: #6c757d;
+}
+
+.white .text-hacker {
+  color: #00FF00;
+}
+
+.white .border-emerald-400\/40 {
+  border-color: rgba(0, 255, 0, 0.4);
+}
+
+.white .ring-emerald-400\/60 {
+  --tw-ring-color: rgba(0, 255, 0, 0.6);
+}
+
+.white .ring-emerald-400\/30 {
+  --tw-ring-color: rgba(0, 255, 0, 0.3);
+}
+
+.white .ring-emerald-400\/25 {
+  --tw-ring-color: rgba(0, 255, 0, 0.25);
+}
+
+.white .bg-emerald-400\/10 {
+  background-color: rgba(0, 255, 0, 0.1);
+}
+
+.white .bg-emerald-400\/50 {
+  background-color: rgba(0, 255, 0, 0.5);
+}
+
+.white .from-emerald-400\/50 {
+  --tw-gradient-from: rgba(0, 255, 0, 0.5);
+}
+
+.white .via-fuchsia-400\/50 {
+  --tw-gradient-via: rgba(0, 255, 0, 0.5);
+}
+
+.white .to-cyan-400\/50 {
+  --tw-gradient-to: rgba(0, 255, 0, 0.5);
+}
+
+/* Custom shadow utilities for white mode */
+.white .shadow-hacker-sm {
+  box-shadow: 0 0 16px rgba(0, 255, 0, 0.2);
+}
+
+.white .shadow-hacker-md {
+  box-shadow: 0 0 24px rgba(0, 255, 0, 0.25);
+}
+
+.white .shadow-hacker-lg {
+  box-shadow: 0 0 28px rgba(0, 255, 0, 0.25);
+}
+
+.white .shadow-hacker-xl {
+  box-shadow: 0 0 38px rgba(0, 255, 0, 0.55);
 }

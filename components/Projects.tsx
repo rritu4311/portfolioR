@@ -43,8 +43,33 @@ function TechBadge({ label }: { label: string }) {
 }
 
 export default function Projects() {
+  const containerVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.6,
+        staggerChildren: 0.1,
+        delayChildren: 0.1,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0 },
+  };
+
   return (
-    <section id="projects" className="mx-auto w-full max-w-6xl px-6 py-20">
+    <motion.section
+      id="projects"
+      className="mx-auto w-full max-w-6xl px-6 py-20"
+      variants={containerVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
+    >
       <h2 className="mb-8 text-center font-mono text-3xl sm:text-4xl text-[#00FF00] drop-shadow-[0_0_14px_rgba(0,255,0,.45)]">
         Projects
       </h2>
@@ -52,10 +77,13 @@ export default function Projects() {
         {projects.map((p) => (
           <motion.article
             key={p.title}
-            whileHover={{ y: -6 }}
+            variants={itemVariants}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.995 }}
+            transition={{ type: "tween", duration: 0.3, ease: "easeOut" }}
             className="group rounded-2xl bg-gradient-to-r from-emerald-400/50 via-cyan-400/50 to-fuchsia-400/50 p-[2px] shadow-[0_0_24px_rgba(0,255,200,0.2)]"
           >
-            <div className="rounded-2xl bg-black p-4">
+            <div className="rounded-2xl bg-black p-4 ring-1 ring-emerald-400/25 transition-shadow group-hover:shadow-[0_0_28px_rgba(0,255,0,0.55)]">
               <div className="relative mb-4 aspect-[16/10] w-full overflow-hidden rounded-xl ring-1 ring-emerald-400/30 transition-shadow group-hover:shadow-[0_0_24px_rgba(0,255,0,0.45)]">
                 <Image src={p.image} alt={p.title} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
               </div>
@@ -70,7 +98,7 @@ export default function Projects() {
           </motion.article>
         ))}
       </div>
-    </section>
+    </motion.section>
   );
 }
 
